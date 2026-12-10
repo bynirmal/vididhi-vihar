@@ -6,6 +6,7 @@ import {
   Inbox,
   Loader2,
   LogOut,
+  Pencil,
   Plus,
   Save,
   Settings2,
@@ -45,9 +46,11 @@ import {
   loadEnquiries,
   loadGallery,
   saveContent,
+  seedGalleryIfEmpty,
   setBooking,
   signIn,
   signOut,
+  updatePhoto,
   type Enquiry,
 } from '../lib/store'
 
@@ -174,7 +177,7 @@ function Dashboard({ onExit }: { onExit: () => void }) {
 
   useEffect(() => {
     loadContent().then(setDraft)
-    loadGallery().then(setPhotos)
+    void seedGalleryIfEmpty().then(() => loadGallery().then(setPhotos))
     loadBookings().then((b) => setBooked(b.filter((x) => x.status === 'booked').map((x) => x.date)))
     loadEnquiries().then(setEnquiries)
   }, [])
@@ -533,6 +536,9 @@ function GalleryTab({
   const [caption, setCaption] = useState('')
   const [dragging, setDragging] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [editing, setEditing] = useState<string | null>(null)
+  const [editCategory, setEditCategory] = useState('Hall')
+  const [editCaption, setEditCaption] = useState('')
 
   const upload = async (files: File[]) => {
     const images = files.filter((f) => f.type.startsWith('image/'))
@@ -607,22 +613,76 @@ function GalleryTab({
         ) : (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {photos.map((p) => (
-              <div key={p.id} className="group relative overflow-hidden rounded-xl border border-line">
+              <div key={p.id} className="relative overflow-hidden rounded-xl border border-line">
                 <img src={p.url} alt={p.caption} loading="lazy" className="h-28 w-full object-cover sm:h-32" />
-                <span className="absolute left-2 top-2 rounded-full bg-maroon/90 px-2 py-0.5 text-[9px] tracking-wide text-ivory uppercase">
+                <span className="absolute top-2 left-2 rounded-full bg-maroon/90 px-2 py-0.5 text-[9px] tracking-wide text-ivory uppercase">
                   {p.category}
                 </span>
-                <button
-                  onClick={async () => {
-                    const err = await deletePhoto(p)
-                    if (err) flash(err)
-                    else setPhotos((list) => list.filter((x) => x.id !== p.id))
-                  }}
-                  className="absolute right-2 top-2 rounded-full bg-ivory/90 p-1.5 text-maroon opacity-0 transition group-hover:opacity-100"
-                  aria-label="Delete photo"
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                </button>
+                <div className="absolute top-2 right-2 flex gap-1">
+                  <button
+                    onClick={() => {
+                      if (editing === p.id) {
+                        setEditing(null)
+                        return
+                      }
+                      setEditing(p.id)
+                      setEditCategory(p.category)
+                      setEditCaption(p.caption)
+                    }}
+                    className="rounded-full bg-ivory/95 p-1.5 text-maroon shadow"
+                    aria-label="Edit photo"
+                  >
+                    <Pencil className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    onClick={async () => {
+                      const err = await deletePhoto(p)
+                      if (err) flash(err)
+                      else {
+                        setPhotos((list) => list.filter((x) => x.id !== p.id))
+                        if (editing === p.id) setEditing(null)
+                        flash('Photo removed.')
+                      }
+                    }}
+                    className="rounded-full bg-ivory/95 p-1.5 text-maroon shadow"
+                    aria-label="Delete photo"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+
+                {editing === p.id && (
+                  <div className="space-y-1.5 border-t border-line bg-cream/60 p-2">
+                    <select
+                      value={editCategory}
+                      onChange={(e) => setEditCategory(e.target.value)}
+                      className="w-full rounded-lg border border-line bg-ivory px-2 py-1.5 text-[11.5px]"
+                    >
+                      {GALLERY_CATEGORIES.filter((c) => c !== 'All').map((c) => (
+                        <option key={c}>{c}</option>
+                      ))}
+                    </select>
+                    <input
+                      value={editCaption}
+                      onChange={(e) => setEditCaption(e.target.value)}
+                      placeholder="Caption"
+                      className="w-full rounded-lg border border-line bg-ivory px-2 py-1.5 text-[11.5px]"
+                    />
+                    <button
+                      onClick={async () => {
+                        const next = { ...p, category: editCategory, caption: editCaption }
+                        const err = await updatePhoto(next)
+                        if (err) return flash(err)
+                        setPhotos((list) => list.map((x) => (x.id === p.id ? next : x)))
+                        setEditing(null)
+                        flash('Photo updated.')
+                      }}
+                      className="w-full rounded-lg bg-maroon py-1.5 text-[11px] text-ivory"
+                    >
+                      Save
+                    </button>
+                  </div>
+                )}
               </div>
             ))}
           </div>

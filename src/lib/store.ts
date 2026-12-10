@@ -88,9 +88,46 @@ export async function loadGallery(): Promise<GalleryPhoto[]> {
     if (rows && rows.length > 0) {
       return rows.map((r) => ({ id: r.id, url: r.url, category: r.category, caption: r.caption ?? '' }))
     }
-    return defaultGallery
+    // A cleared gallery must stay empty, not fall back to the built-in photos.
+    return readLocal<boolean>('gallerySeeded', false) ? [] : defaultGallery
   }
   return readLocal<GalleryPhoto[] | null>('gallery', null) ?? defaultGallery
+}
+
+// The first load of the panel copies the built-in photos into the database,
+// so the owner can edit or delete them like any other photo. Only a signed-in
+// owner may write, so a failed insert is ignored.
+export async function seedGalleryIfEmpty(): Promise<void> {
+  if (!supabase) return
+  const { count } = await supabase.from('gallery').select('id', { count: 'exact', head: true })
+  if (count) return
+  await supabase.from('gallery').insert(
+    defaultGallery.map((p) => ({
+      // Absolute URL, so the same row works from any hosted copy of the site.
+      url: new URL(p.url, window.location.origin).toString(),
+      category: p.category,
+      caption: p.caption,
+    })),
+  )
+  writeLocal('gallerySeeded', true)
+}
+
+export async function updatePhoto(photo: GalleryPhoto): Promise<string | null> {
+  if (supabase) {
+    const { error } = await supabase
+      .from('gallery')
+      .update({ category: photo.category, caption: photo.caption })
+      .eq('id', photo.id)
+    return error?.message ?? null
+  }
+  const current = readLocal<GalleryPhoto[] | null>('gallery', null) ?? defaultGallery
+  writeLocal(
+    'gallery',
+    current.map((p) =>
+      p.id === photo.id ? { ...p, category: photo.category, caption: photo.caption } : p,
+    ),
+  )
+  return null
 }
 
 function fileToDataUrl(file: File): Promise<string> {
