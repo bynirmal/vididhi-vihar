@@ -1,3 +1,7 @@
+import { asset } from './lib/asset'
+
+const img = (name: string) => asset('/images/' + name)
+
 // All editable copy lives here. The admin panel saves overrides to Supabase
 // (or to localStorage when Supabase is not set up yet), so this file is the
 // set of defaults and the shape of the data.
@@ -107,9 +111,9 @@ export const defaultContent: SiteContent = {
     subtitle:
       'A warm, budget-friendly guest house and function hall in Vizianagaram. Book us for weddings, birthdays, engagements, receptions and family functions.',
     slides: [
-      { src: '/images/hero-1.jpg', alt: 'Function hall decorated with marigold flowers and gold drapes' },
-      { src: '/images/hero-2.jpg', alt: 'Reception hall with round tables and warm chandelier light' },
-      { src: '/images/exterior.jpg', alt: 'Vididhi Vihar guest house entrance in the evening' },
+      { src: img('hero-1.jpg'), alt: 'Function hall decorated with marigold flowers and gold drapes' },
+      { src: img('hero-2.jpg'), alt: 'Reception hall with round tables and warm chandelier light' },
+      { src: img('exterior.jpg'), alt: 'Vididhi Vihar guest house entrance in the evening' },
     ],
   },
   about: {
@@ -133,31 +137,31 @@ export const defaultContent: SiteContent = {
       title: 'Wedding',
       text: 'A full-day hall for the muhurtham, lunch and the evening gathering.',
       icon: 'rings',
-      image: '/images/hero-1.jpg',
+      image: img('hero-1.jpg'),
     },
     {
       title: 'Birthday Party',
       text: 'Room for the cake table, games and a happy crowd of family and friends.',
       icon: 'cake',
-      image: '/images/hall.jpg',
+      image: img('hall.jpg'),
     },
     {
       title: 'Engagement',
       text: 'A decorated stage, soft light and space for the ring ceremony.',
       icon: 'heart',
-      image: '/images/mandap.jpg',
+      image: img('mandap.jpg'),
     },
     {
       title: 'Reception',
       text: 'Round tables, a wide stage and easy parking for evening guests.',
       icon: 'sparkles',
-      image: '/images/hero-2.jpg',
+      image: img('hero-2.jpg'),
     },
     {
       title: 'Family Functions',
       text: 'Cradle ceremony, house warming, get-together or a prayer meet.',
       icon: 'users',
-      image: '/images/exterior.jpg',
+      image: img('exterior.jpg'),
     },
   ],
   facilities: [
@@ -228,14 +232,14 @@ export const defaultContent: SiteContent = {
 // Default photos. Replace them in /admin or send better photos of the venue.
 // room-1.jpg is the owner's own photo, turned upright.
 export const defaultGallery: GalleryPhoto[] = [
-  { id: 'g1', url: '/images/hero-1.jpg', category: 'Wedding', caption: 'Hall dressed for a wedding' },
-  { id: 'g2', url: '/images/room-1.jpg', category: 'Rooms', caption: 'Air conditioned room with bedding and storage' },
-  { id: 'g3', url: '/images/mandap.jpg', category: 'Engagement', caption: 'Engagement stage' },
-  { id: 'g4', url: '/images/hero-2.jpg', category: 'Hall', caption: 'Reception seating' },
-  { id: 'g5', url: '/images/exterior.jpg', category: 'Exterior', caption: 'Evening entrance' },
-  { id: 'g6', url: '/images/room.jpg', category: 'Rooms', caption: 'Furnished room' },
-  { id: 'g7', url: '/images/hall.jpg', category: 'Hall', caption: 'Hall with stage' },
-  { id: 'g8', url: '/images/hall.jpg', category: 'Wedding', caption: 'Chairs ready for guests' },
-  { id: 'g9', url: '/images/exterior.jpg', category: 'Exterior', caption: 'Front lawn and parking' },
-  { id: 'g10', url: '/images/hero-2.jpg', category: 'Wedding', caption: 'Dining and reception' },
+  { id: 'g1', url: img('hero-1.jpg'), category: 'Wedding', caption: 'Hall dressed for a wedding' },
+  { id: 'g2', url: img('room-1.jpg'), category: 'Rooms', caption: 'Air conditioned room with bedding and storage' },
+  { id: 'g3', url: img('mandap.jpg'), category: 'Engagement', caption: 'Engagement stage' },
+  { id: 'g4', url: img('hero-2.jpg'), category: 'Hall', caption: 'Reception seating' },
+  { id: 'g5', url: img('exterior.jpg'), category: 'Exterior', caption: 'Evening entrance' },
+  { id: 'g6', url: img('room.jpg'), category: 'Rooms', caption: 'Furnished room' },
+  { id: 'g7', url: img('hall.jpg'), category: 'Hall', caption: 'Hall with stage' },
+  { id: 'g8', url: img('hall.jpg'), category: 'Wedding', caption: 'Chairs ready for guests' },
+  { id: 'g9', url: img('exterior.jpg'), category: 'Exterior', caption: 'Front lawn and parking' },
+  { id: 'g10', url: img('hero-2.jpg'), category: 'Wedding', caption: 'Dining and reception' },
 ]

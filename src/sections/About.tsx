@@ -2,6 +2,7 @@ import { motion } from 'motion/react'
 import { Check } from 'lucide-react'
 
 import type { SiteContent } from '../content'
+import { asset } from '../lib/asset'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
 
@@ -16,7 +17,7 @@ export function About({ site }: { site: SiteContent }) {
           <Reveal y={30}>
             <div className="relative overflow-hidden rounded-[2rem]">
               <img
-                src="/images/hero-2.jpg"
+                src={asset('/images/hero-2.jpg')}
                 alt="Hall set up for a family function"
                 loading="lazy"
                 className="h-[300px] w-full object-cover sm:h-[420px]"
@@ -32,7 +33,7 @@ export function About({ site }: { site: SiteContent }) {
             transition={{ delay: 0.25, duration: 0.7 }}
             className="absolute -bottom-8 left-4 w-40 overflow-hidden rounded-2xl border-4 border-ivory shadow-xl sm:left-8 sm:w-52"
           >
-            <img src="/images/room.jpg" alt="AC room with furniture" loading="lazy" className="h-24 w-full object-cover sm:h-32" />
+            <img src={asset('/images/room.jpg')} alt="AC room with furniture" loading="lazy" className="h-24 w-full object-cover sm:h-32" />
           </motion.div>
 
           <motion.div

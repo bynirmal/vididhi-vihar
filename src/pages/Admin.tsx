@@ -155,7 +155,7 @@ function Login({ onDone }: { onDone: () => void }) {
           </p>
         )}
 
-        <a href="/" className="mt-5 flex items-center justify-center gap-1.5 text-[11.5px] text-muted hover:text-maroon">
+        <a href={import.meta.env.BASE_URL} className="mt-5 flex items-center justify-center gap-1.5 text-[11.5px] text-muted hover:text-maroon">
           <ArrowLeft className="h-3.5 w-3.5" /> Back to the website
         </a>
       </div>
@@ -206,7 +206,7 @@ function Dashboard({ onExit }: { onExit: () => void }) {
           </div>
           <div className="flex items-center gap-2">
             <a
-              href="/"
+              href={import.meta.env.BASE_URL}
               className="hidden rounded-full border border-line px-3.5 py-2 text-[11.5px] text-muted transition hover:border-gold hover:text-maroon sm:inline-block"
             >
               View site

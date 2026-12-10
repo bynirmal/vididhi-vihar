@@ -7,8 +7,13 @@ import { Home } from './pages/Home'
 
 const INTRO_KEY = 'vv.intro'
 
+// The site may sit under a base path (GitHub Pages), so drop that prefix first.
+const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '')
+
 function readRoute() {
-  return window.location.pathname.replace(/\/+$/, '') || '/'
+  const path = window.location.pathname.replace(/\/+$/, '')
+  const rest = BASE && path.startsWith(BASE) ? path.slice(BASE.length) : path
+  return rest || '/'
 }
 
 export function App() {

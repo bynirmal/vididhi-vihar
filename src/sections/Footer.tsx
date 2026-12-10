@@ -129,7 +129,7 @@ export function Footer({ site }: { site: SiteContent }) {
             © {new Date().getFullYear()} {site.brand.name}. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
-            <a href="/admin" className="transition hover:text-gold-light">
+            <a href={`${import.meta.env.BASE_URL}admin`} className="transition hover:text-gold-light">
               Owner login
             </a>
             <span className="text-ivory/20">|</span>
