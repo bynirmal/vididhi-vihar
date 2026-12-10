@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+
+/*
+  Vididhi Vihar palette: warm ivory paper, deep maroon ink and gold trim.
+  The display face is Playfair Display; the body face is Poppins. Both are
+  loaded in index.html.
+*/
+@theme {
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Playfair Display', ui-serif, Georgia, serif;
+
+  --color-ivory: #fbf6ec;
+  --color-cream: #f6ecda;
+  --color-sand: #ece0cb;
+  --color-maroon: #5b1220;
+  --color-maroon-dark: #3c0a15;
+  --color-maroon-soft: #7a2133;
+  --color-gold: #c19a3e;
+  --color-gold-light: #e6c878;
+  --color-gold-dark: #96742a;
+  --color-ink: #2b1a17;
+  --color-muted: #7c665c;
+  --color-line: #e4d7c1;
+
+  --animate-shimmer: shimmer 2.6s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-spin-slow: spin 30s linear infinite;
+  --animate-flicker: flicker 3.2s ease-in-out infinite;
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes flicker {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    40% { opacity: 0.86; transform: scale(0.97); }
+    70% { opacity: 0.94; transform: scale(1.02); }
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ivory);
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+  ::selection {
+    background: #c19a3e33;
+    color: var(--color-maroon-dark);
+  }
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+@utility text-pretty {
+  text-wrap: pretty;
+}
+
+/* Gold gradient text, used for one word in a heading. */
+@utility text-gold-gradient {
+  background: linear-gradient(100deg, #96742a 0%, #e6c878 45%, #c19a3e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* A hairline in gold, for dividers. */
+@utility gold-line {
+  background: linear-gradient(90deg, transparent, #c19a3e66, transparent);
+}
+
+/* Soft paper grain. Put it on an absolutely positioned layer. */
+@utility paper {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.5'/></svg>");
+  opacity: 0.05;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
